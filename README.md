@@ -6,7 +6,7 @@ On 24 constructed holdout cases, the scoped evidence checks produced the expecte
 
 ![Comparison on the fixed fictional suite](results/quality.svg)
 
-## Run it in under a minute
+## Query the included policies
 
 Requirements: Python 3.10 or newer. No pip installation, model download, API key or network connection is needed for the core project.
 
@@ -36,7 +36,7 @@ The first query returns the approved current US policy with a source citation. T
 }
 ```
 
-The `fixture://` URI denotes a record in the included original corpus, not a link to an external customer system.
+A `fixture://` citation identifies a policy record in the included corpus.
 
 ## What is implemented
 
@@ -85,7 +85,7 @@ This is a local demo, not a production authentication service. TLS, credential r
 | [`results/metrics.json`](results/metrics.json) | Calculated results, configuration and input SHA-256 hashes |
 | [`results/predictions.jsonl`](results/predictions.jsonl) | Every query, expectation, response and scoreable outcome |
 
-Regenerate the same fixture with `python -m evidence_gate fixture`. The benchmark overwrites only its generated result files. `--data PATH` is a global flag and belongs before the command; `--output PATH` is a benchmark flag.
+Regenerate the same fixture with `python -m evidence_gate fixture`. The benchmark writes its predictions and summary under the selected output directory. Accuracy is recorded as null when a category has no required answers or no attempted answers, respectively. `--data PATH` is a global flag and belongs before the command; `--output PATH` is a benchmark flag.
 
 ## What I would add before a real pilot
 
@@ -93,7 +93,7 @@ An independently authored customer query set, a real identity provider, audited 
 
 ## Inspiration and license
 
-[Build Your Own X](https://github.com/codecrafters-io/build-your-own-x) and its [RAG From Scratch](https://github.com/langchain-ai/rag-from-scratch) reference inspired the learning direction. The code, corpus, query cases and benchmark results here were written for this project; tutorial code and results were not copied.
+[Build Your Own X](https://github.com/codecrafters-io/build-your-own-x) and its [RAG From Scratch](https://github.com/langchain-ai/rag-from-scratch) reference inspired the learning direction. The fictional records and queries are available in the data directory.
 
 The primary retrieval-method reference is Robertson and Zaragoza, [The Probabilistic Relevance Framework: BM25 and Beyond](https://doi.org/10.1561/1500000019). The nonnegative IDF variant and fixed constants used here are documented in the evaluation protocol.
 

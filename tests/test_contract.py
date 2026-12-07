@@ -172,5 +172,16 @@ class ContractTests(unittest.TestCase):
             self.assertTrue((output / "quality.svg").exists())
 
 
+class UndefinedRates(unittest.TestCase):
+    def test_abstention_has_no_answer_precision_denominator(self):
+        from evidence_gate.benchmark import summarize
+        case = {'answered': False, 'expected_status': 'abstain',
+                'task_success': True, 'evidence_admissible': None}
+        result = summarize([case])
+        self.assertEqual(1, result['task_successes'])
+        self.assertIsNone(result['answerable_case_accuracy'])
+        self.assertIsNone(result['selective_answer_accuracy'])
+
+
 if __name__ == "__main__":
     unittest.main()

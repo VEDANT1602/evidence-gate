@@ -37,8 +37,8 @@ def summarize(rows):
         "task_success_rate": sum(r["task_success"] for r in rows) / max(n, 1),
         "answer_attempts": attempts, "answer_coverage": attempts / max(n, 1),
         "correct_answers": correct_answers, "required_answers": required_answers,
-        "answerable_case_accuracy": correct_answers / max(required_answers, 1),
-        "selective_answer_accuracy": correct_answers / max(attempts, 1),
+        "answerable_case_accuracy": correct_answers / required_answers if required_answers else None,
+        "selective_answer_accuracy": correct_answers / attempts if attempts else None,
         "inadmissible_answer_count": sum(r["evidence_admissible"] is False for r in rows),
     }
 
@@ -94,6 +94,9 @@ def render_chart(result, path):
         for j, mode in enumerate(("baseline", "gated")):
             value = result["metrics"]["holdout"][mode][key]
             yy = y + j * 24
+            if value is None:
+                svg.append(f'<text x="{x+7}" y="{yy+14}" font-size="12">No denominator</text>')
+                continue
             svg.append(f'<rect x="{x}" y="{yy}" width="{width*value:.2f}" height="18" fill="{colors[mode]}"/>')
             svg.append(f'<text x="{x+width*value+7:.2f}" y="{yy+14}" font-size="12">{value:.1%}</text>')
     svg.extend(['<rect x="24" y="324" width="12" height="12" fill="#718096"/><text x="43" y="334" font-size="12">ACL-aware relevance baseline</text>',
@@ -155,4 +158,4 @@ Run `python -m unittest discover -s tests -v` and `python -m evidence_gate bench
 
 Independent experiment by Vedant Thaker. The conceptual references are [Build Your Own X](https://github.com/codecrafters-io/build-your-own-x), [RAG From Scratch](https://github.com/langchain-ai/rag-from-scratch), and [Robertson and Zaragoza on BM25](https://doi.org/10.1561/1500000019).
 """
-    path.write_text(report, encoding="utf-8")
+    path.write_bytes(report.encode("utf-8"))
